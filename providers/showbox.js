@@ -56,6 +56,14 @@ function copyObj(src) {
 // ─── TOKEN FETCHER (SECURE) ─────────────────────────────────────────────────────
 // Fetches token from Simple HTTP Server on Android, with layered fallback
 function getFebboxToken() {
+  // Prefer Nuvio settings so the cookie need not be stored in a public file.
+  var settings = (typeof SCRAPER_SETTINGS !== "undefined" && SCRAPER_SETTINGS) ||
+    (typeof global !== "undefined" && global.SCRAPER_SETTINGS) ||
+    (typeof window !== "undefined" && window.SCRAPER_SETTINGS);
+  var configuredToken = settings && (settings.token_box || settings.febboxToken);
+  if (configuredToken && String(configuredToken).trim()) {
+    return Promise.resolve(String(configuredToken).trim());
+  }
   return fetch(LOCAL_TOKEN_URL)
     .then(function(resp) {
       if (!resp.ok) throw new Error("Local server error: " + resp.status);
