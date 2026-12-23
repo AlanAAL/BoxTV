@@ -17,7 +17,8 @@ var FEBBOX_TOKEN = "";
 // ─── LOCAL SERVER CONFIGURATION ─────────────────────────────────────────────────
 // Replace this IP with your Android phone's local IP running Simple HTTP Server
 // How to check IP: Settings -> WiFi -> network name -> IP Address
-var LOCAL_TOKEN_URL = "http://192.168.1.83:8080/cookie_show.txt";
+// Public configuration endpoint: never commit a real session credential here.
+var LOCAL_TOKEN_URL = "https://raw.githubusercontent.com/AlanAAL/ShowboxTV/main/cookie.txt";
 
 var FOURTH_API = "https://showbox.media";
 var THIRD_API  = "https://www.febbox.com";
