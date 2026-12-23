@@ -1,18 +1,18 @@
 {
   "name": "BoxTV",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "scrapers": [
     {
       "id": "showbox",
       "name": "ShowBox",
       "description": "ShowBox streaming provider",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": "Nuvio Team",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "filename": "providers/showbox.js",
+      "filename": "https://raw.githubusercontent.com/AlanAAL/BoxTV/refs/heads/main/providers/showbox.js",
       "enabled": true,
       "hasSettings": false,
       "formats": [
